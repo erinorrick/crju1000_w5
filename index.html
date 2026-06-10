@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Are the Jury — State v. Reyes | CRJU 1000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #1E3A5F;
+    --teal:   #1D7A6E;
+    --amber:  #B8860B;
+    --coral:  #C0392B;
+    --parchment: #F6F3EC;
+    --card:   #FFFFFF;
+    --border: #CCC7BA;
+    --text:   #1A1A1A;
+    --muted:  #5A5750;
+    --exhibit-gold: #C9960C;
+    --correct-bg: #EAF5F3;
+    --correct-border: #1D7A6E;
+    --warn-bg: #FEF8EC;
+    --warn-border: #B8860B;
+  }
+
+  body {
+    background: var(--parchment);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 0;
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 24px 22px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .header-kicker {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .header-subtitle {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+  }
+  .juror-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    text-align: center;
+    flex-shrink: 0;
+    min-width: 110px;
+  }
+  .juror-badge-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .juror-badge-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--amber);
+    line-height: 1;
+    display: block;
+  }
+  .juror-badge-status {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: rgba(0,0,0,0.25);
+    padding: 0 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .progress-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+  .progress-step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+  .progress-step-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0;
+    width: 100%;
+  }
+  .progress-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.3);
+    flex-shrink: 0;
+    transition: all 0.3s;
+    font-family: 'Courier Prime', monospace;
+  }
+  .progress-dot.active {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .progress-dot.done {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .progress-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-weight: 400;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .progress-label.active { color: rgba(255,255,255,0.85); }
+  .progress-label.done { color: rgba(255,255,255,0.55); }
+  .progress-connector {
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+    margin: 0 8px;
+  }
+  @media (max-width: 600px) {
+    .progress-label { display: none; }
+    .progress-connector { margin: 0 4px; }
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* ── CASE SUMMARY CARD ── */
+  .case-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .case-summary-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .case-summary-header-left {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+  .case-summary-header-right {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+  }
+  .case-title-block {
+    padding: 20px 22px 6px;
+    border-bottom: 1px solid #F0EDE6;
+  }
+  .case-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .case-charge {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.04em;
+  }
+  .case-body {
+    padding: 18px 22px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 32px;
+  }
+  @media (max-width: 560px) { .case-body { grid-template-columns: 1fr; } }
+  .case-field label {
+    display: block;
+    font-size: 11px;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+  .case-field p {
+    font-size: 14.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .case-narrative {
+    padding: 0 22px 22px;
+    border-top: 1px solid #F0EDE6;
+    padding-top: 18px;
+  }
+  .case-narrative p {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .case-narrative p:last-child { margin-bottom: 0; }
+  .instruction-note {
+    background: var(--warn-bg);
+    border-left: 3px solid var(--amber);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: #5a4500;
+    line-height: 1.6;
+  }
+  .instruction-note strong { color: var(--amber); }
+
+  /* ── SECTION WRAPPERS ── */
+  .deliberation-section {
+    margin-bottom: 36px;
+  }
+  .section-hidden { display: none; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .section-number {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title-wrap {}
+  .section-eyebrow {
+    font-size: 11px;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    display: block;
+    margin-bottom: 1px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .section-prompt {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+
+  /* ── EXHIBIT CARDS ── */
+  .exhibits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 600px) { .exhibits-grid { grid-template-columns: 1fr; } }
+  .exhibit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .exhibit-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+  .exhibit-card.correct { border-color: var(--correct-border); }
+  .exhibit-card.wrong { border-color: var(--coral); }
+  .exhibit-tag {
+    background: var(--exhibit-gold);
+    color: #fff;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .exhibit-tag-label {}
+  .exhibit-status-icon {
+    font-size: 14px;
+    display: none;
+  }
+  .exhibit-card.correct .exhibit-status-icon { display: inline; color: #fff; }
+  .exhibit-card.wrong .exhibit-status-icon { display: inline; color: #fff; }
+  .exhibit-card.correct .exhibit-tag { background: var(--teal); }
+  .exhibit-card.wrong .exhibit-tag { background: var(--coral); }
+  .exhibit-body {
+    padding: 14px 16px;
+  }
+  .exhibit-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .exhibit-text {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .exhibit-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    background: #FAFAF8;
+    color: var(--text);
+    appearance: auto;
+  }
+  .exhibit-select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+  .exhibit-feedback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .exhibit-feedback.correct-fb {
+    display: block;
+    background: var(--correct-bg);
+    border: 1px solid var(--correct-border);
+    color: #0e3d36;
+  }
+  .exhibit-feedback.wrong-fb {
+    display: block;
+    background: #FDF0EE;
+    border: 1px solid var(--coral);
+    color: #6b1a12;
+  }
+  .exhibit-feedback.partial-fb {
+    display: block;
+    background: var(--warn-bg);
+    border: 1px solid var(--amber);
+    color: #5a3d00;
+  }
+
+  /* ── VERDICT Q2–Q4 ── */
+  .radio-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .radio-option {
+    flex: 1;
+    min-width: 140px;
+  }
+  .radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .radio-option label {
+    display: block;
+    padding: 12px 16px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.18s;
+    color: var(--text);
+  }
+  .radio-option input[type="radio"]:checked + label {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: #fff;
+  }
+  .radio-option label:hover {
+    border-color: var(--teal);
+  }
+  .textarea-field {
+    width: 100%;
+    min-height: 130px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--card);
+    resize: vertical;
+    transition: border-color 0.18s;
+  }
+  .textarea-field:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(29,122,110,0.12);
+  }
+  .textarea-field::placeholder { color: #A09B93; }
+  .char-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── REFLECTION REVEALS ── */
+  .reflection-panel {
+    display: none;
+    background: var(--correct-bg);
+    border: 1px solid var(--correct-border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+  .reflection-panel.visible { display: block; }
+  .reflection-panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--teal);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reflection-panel ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+  .reflection-panel li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #0e3d36;
+    margin-bottom: 6px;
+  }
+  .reflection-panel li:last-child { margin-bottom: 0; }
+
+  /* ── FINAL VERDICT ── */
+  .verdict-form {
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .verdict-form-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 20px;
+    text-align: center;
+  }
+  .verdict-form-header p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 4px;
+  }
+  .verdict-form-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+  }
+  .verdict-form-body {
+    padding: 22px 22px 18px;
+  }
+  .verdict-form-body > p {
+    font-size: 14px;
+    margin-bottom: 18px;
+    line-height: 1.65;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+  }
+  .verdict-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .verdict-btn {
+    padding: 16px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.02em;
+  }
+  .verdict-btn-guilty {
+    background: var(--coral);
+    color: #fff;
+    border-color: var(--coral);
+  }
+  .verdict-btn-guilty:hover { background: #a32d24; border-color: #a32d24; }
+  .verdict-btn-guilty.selected {
+    background: var(--coral);
+    border-color: #fff;
+    box-shadow: 0 0 0 3px var(--coral);
+  }
+  .verdict-btn-notguilty {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+  .verdict-btn-notguilty:hover { background: #166059; border-color: #166059; }
+  .verdict-btn-notguilty.selected {
+    background: var(--teal);
+    border-color: #fff;
+    box-shadow: 0 0 0 3px var(--teal);
+  }
+
+  /* ── SUBMIT BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 7px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #16304f; }
+  .btn-primary:disabled {
+    background: #B0AEAD;
+    cursor: not-allowed;
+  }
+  .btn-teal {
+    background: var(--teal);
+    color: #fff;
+  }
+  .btn-teal:hover { background: #166059; }
+  .btn-copy {
+    background: var(--amber);
+    color: #fff;
+    width: 100%;
+    justify-content: center;
+    font-size: 15px;
+  }
+  .btn-copy:hover { background: #9c7209; }
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  /* ── SUMMARY PANEL ── */
+  .summary-panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .summary-panel.visible { display: block; }
+  .summary-panel-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .summary-panel-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+  }
+  .summary-stamp {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .summary-instructions {
+    background: #FEF8EC;
+    border-bottom: 1px solid #EEE8DA;
+    padding: 14px 22px;
+    font-size: 14px;
+    color: #5a4000;
+    line-height: 1.6;
+  }
+  .summary-instructions strong { color: var(--amber); }
+  .summary-output {
+    padding: 0;
+    background: #FAFAF8;
+  }
+  .summary-textarea {
+    width: 100%;
+    min-height: 320px;
+    padding: 18px 22px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    border: none;
+    background: #FAFAF8;
+    color: var(--text);
+    resize: none;
+  }
+  .summary-textarea:focus { outline: none; }
+  .summary-copy-row {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .copy-confirm {
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 600;
+    display: none;
+  }
+  .copy-confirm.visible { display: inline; }
+  .slo-tag {
+    display: inline-block;
+    background: rgba(29,122,110,0.1);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+  .slo-row {
+    margin-bottom: 20px;
+  }
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .error-msg {
+    color: var(--coral);
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+  }
+  .error-msg.visible { display: block; }
+
+  /* ── COMPLETION BANNER ── */
+  .completion-banner {
+    display: none;
+    background: var(--teal);
+    color: #fff;
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .completion-banner.visible { display: block; }
+  .completion-banner h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .completion-banner p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-kicker">CRJU 1000 · Week 5 Engagement Activity</div>
+      <h1 class="header-title">You Are the Jury</h1>
+      <p class="header-subtitle">A deliberation exercise in evidence, doubt, and justice</p>
+    </div>
+    <div class="juror-badge">
+      <span class="juror-badge-label">Juror</span>
+      <span class="juror-badge-number" id="juror-number">#—</span>
+      <span class="juror-badge-status" id="juror-status">Deliberating</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-inner">
+      <div class="progress-step">
+        <div class="progress-step-inner">
+          <div class="progress-dot active" id="dot-1">1</div>
+          <span class="progress-label active" id="label-1">Evidence</span>
+        </div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step">
+        <div class="progress-step-inner">
+          <div class="progress-dot" id="dot-2">2</div>
+          <span class="progress-label" id="label-2">Standard</span>
+        </div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step">
+        <div class="progress-step-inner">
+          <div class="progress-dot" id="dot-3">3</div>
+          <span class="progress-label" id="label-3">Guilt</span>
+        </div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step">
+        <div class="progress-step-inner">
+          <div class="progress-dot" id="dot-4">4</div>
+          <span class="progress-label" id="label-4">Ethics</span>
+        </div>
+      </div>
+      <div class="progress-connector"></div>
+      <div class="progress-step">
+        <div class="progress-step-inner">
+          <div class="progress-dot" id="dot-5">5</div>
+          <span class="progress-label" id="label-5">Verdict</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- INSTRUCTION NOTE -->
+  <div class="instruction-note">
+    <strong>What to do:</strong> Work through this exercise as a juror in a criminal trial. Read the case summary below, then complete all five steps. Your responses will generate a summary at the end — copy that text and paste it into the Canvas submission box.
+  </div>
+
+  <!-- CASE SUMMARY -->
+  <div class="case-summary">
+    <div class="case-summary-header">
+      <div class="case-summary-header-left">Superior Court — Criminal Division</div>
+      <div class="case-summary-header-right">Case No. 25-CR-04471</div>
+    </div>
+    <div class="case-title-block">
+      <div class="case-name">State v. Marcus Reyes</div>
+      <div class="case-charge">Charge: Aggravated Robbery in the First Degree</div>
+    </div>
+    <div class="case-body">
+      <div class="case-field">
+        <label>Defendant</label>
+        <p>Marcus Reyes, age 24. No prior criminal record.</p>
+      </div>
+      <div class="case-field">
+        <label>Alleged Offense Date</label>
+        <p>Tuesday, March 4 — approximately 11:15 PM</p>
+      </div>
+      <div class="case-field">
+        <label>Location</label>
+        <p>Chen's Corner Market, 400 block of Millbrook Ave.</p>
+      </div>
+      <div class="case-field">
+        <label>Victim</label>
+        <p>Patricia Morales, store cashier, sole witness present.</p>
+      </div>
+    </div>
+    <div class="case-narrative">
+      <p>At approximately 11:15 PM, a person entered Chen's Corner Market alone. The individual wore a dark hooded sweatshirt and a baseball cap pulled low. The person approached the counter, displayed what appeared to be a handgun, and demanded cash. The cashier, Patricia Morales, emptied the register — approximately $340 — and the individual fled on foot through the front exit. The robbery lasted less than two minutes.</p>
+      <p>Marcus Reyes was arrested at his apartment the following afternoon. The prosecution argues the evidence places Reyes at the scene and links him to the crime. The defense argues the evidence is insufficient to meet the legal standard of proof. Both sides have now presented their cases. You are one of twelve jurors. It is time to deliberate.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STEP 1: EVIDENCE CLASSIFICATION -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="deliberation-section" id="section-1">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Step One</span>
+        <h2 class="section-title">Evaluate the Evidence</h2>
+      </div>
+    </div>
+
+    <div class="section-prompt">
+      Five pieces of evidence have been admitted in the trial of <em>State v. Reyes</em>. For each exhibit, use the dropdown to classify it. Then click <strong>Submit Classifications</strong> to see how you did.
+      <br><br>
+      Your choices: <strong>Direct Evidence</strong> (proves a fact without requiring an inference) · <strong>Circumstantial Evidence</strong> (proves a fact by inference from other facts) · <strong>Hearsay</strong> (an out-of-court statement offered to prove the truth of what it asserts)
+    </div>
+
+    <div class="exhibits-grid">
+
+      <!-- EXHIBIT A -->
+      <div class="exhibit-card" id="card-a">
+        <div class="exhibit-tag">
+          <span class="exhibit-tag-label">Exhibit A — Surveillance Video</span>
+          <span class="exhibit-status-icon" id="icon-a"></span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-title">Store Security Footage</div>
+          <p class="exhibit-text">Cameras recorded the robbery clearly. The footage shows the crime occurring — a person in a dark hoodie and cap approaches the counter and takes cash. However, the person's face is not visible due to the cap angle and camera placement. Build and height are consistent with Reyes's description.</p>
+          <select class="exhibit-select" id="select-a">
+            <option value="">— Select a classification —</option>
+            <option value="direct">Direct Evidence</option>
+            <option value="circumstantial">Circumstantial Evidence</option>
+            <option value="hearsay">Hearsay</option>
+          </select>
+          <div class="exhibit-feedback" id="feedback-a"></div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT B -->
+      <div class="exhibit-card" id="card-b">
+        <div class="exhibit-tag">
+          <span class="exhibit-tag-label">Exhibit B — Eyewitness ID</span>
+          <span class="exhibit-status-icon" id="icon-b"></span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-title">Cashier Identification</div>
+          <p class="exhibit-text">Patricia Morales identified Reyes from a photo array three weeks after the robbery. She told detectives she was <em>"pretty sure"</em> it was him. She has acknowledged that during the robbery, she focused primarily on the gun. She was working a double shift and was tired at the time of the incident. She made no identification on the night of the robbery.</p>
+          <select class="exhibit-select" id="select-b">
+            <option value="">— Select a classification —</option>
+            <option value="direct">Direct Evidence</option>
+            <option value="circumstantial">Circumstantial Evidence</option>
+            <option value="hearsay">Hearsay</option>
+          </select>
+          <div class="exhibit-feedback" id="feedback-b"></div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT C -->
+      <div class="exhibit-card" id="card-c">
+        <div class="exhibit-tag">
+          <span class="exhibit-tag-label">Exhibit C — Cell Phone Records</span>
+          <span class="exhibit-status-icon" id="icon-c"></span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-title">Cell Tower Location Data</div>
+          <p class="exhibit-text">Reyes's cell phone carrier records show his device connected to a cell tower two blocks from Chen's Corner Market at 11:08 PM on the night of the robbery — seven minutes before the crime occurred. Cell towers serve large areas and many devices connect to them simultaneously.</p>
+          <select class="exhibit-select" id="select-c">
+            <option value="">— Select a classification —</option>
+            <option value="direct">Direct Evidence</option>
+            <option value="circumstantial">Circumstantial Evidence</option>
+            <option value="hearsay">Hearsay</option>
+          </select>
+          <div class="exhibit-feedback" id="feedback-c"></div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT D -->
+      <div class="exhibit-card" id="card-d">
+        <div class="exhibit-tag">
+          <span class="exhibit-tag-label">Exhibit D — Neighbor Statement</span>
+          <span class="exhibit-status-icon" id="icon-d"></span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-title">Out-of-Court Statement</div>
+          <p class="exhibit-text">Reyes's neighbor, Derek Fowler, told detectives that the morning after the robbery, Reyes said to him: <em>"I hit a lick last night — got almost 300 bucks."</em> Fowler is prepared to testify to this in court. Reyes denies making the statement.</p>
+          <select class="exhibit-select" id="select-d">
+            <option value="">— Select a classification —</option>
+            <option value="direct">Direct Evidence</option>
+            <option value="circumstantial">Circumstantial Evidence</option>
+            <option value="hearsay">Hearsay</option>
+          </select>
+          <div class="exhibit-feedback" id="feedback-d"></div>
+        </div>
+      </div>
+
+      <!-- EXHIBIT E -->
+      <div class="exhibit-card" id="card-e">
+        <div class="exhibit-tag">
+          <span class="exhibit-tag-label">Exhibit E — Cash</span>
+          <span class="exhibit-status-icon" id="icon-e"></span>
+        </div>
+        <div class="exhibit-body">
+          <div class="exhibit-title">Cash Found at Arrest</div>
+          <p class="exhibit-text">When Reyes was arrested the following afternoon, officers found $284 in his wallet. His bank records show a balance of $47 with no ATM withdrawals in the preceding week. Reyes told police he received the cash as payment for yard work. No records support this claim, but none contradict it either.</p>
+          <select class="exhibit-select" id="select-e">
+            <option value="">— Select a classification —</option>
+            <option value="direct">Direct Evidence</option>
+            <option value="circumstantial">Circumstantial Evidence</option>
+            <option value="hearsay">Hearsay</option>
+          </select>
+          <div class="exhibit-feedback" id="feedback-e"></div>
+        </div>
+      </div>
+
+    </div><!-- /exhibits-grid -->
+
+    <div class="error-msg" id="err-1">Please classify all five exhibits before submitting.</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-submit-1" onclick="submitEvidence()">Submit Classifications →</button>
+    </div>
+  </div><!-- /section-1 -->
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STEP 2: STANDARD OF PROOF -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="deliberation-section section-hidden" id="section-2">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Step Two</span>
+        <h2 class="section-title">Applying the Standard of Proof</h2>
+      </div>
+    </div>
+
+    <div class="section-prompt">
+      In a criminal trial, the prosecution must prove guilt <strong>beyond a reasonable doubt</strong> — the highest legal standard in the American justice system. This does not mean beyond all possible doubt, but it means the evidence must leave you firmly convinced of the defendant's guilt. A reasonable doubt is a doubt based on reason and common sense, not speculation.
+      <br><br>
+      Considering all five exhibits, do you believe the prosecution has met this standard?
+    </div>
+
+    <div class="radio-group" id="q2-radio">
+      <div class="radio-option">
+        <input type="radio" name="q2" id="q2-yes" value="Yes — the prosecution has met the standard">
+        <label for="q2-yes">Yes — standard is met</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="q2" id="q2-no" value="No — the prosecution has not met the standard">
+        <label for="q2-no">No — standard is not met</label>
+      </div>
+      <div class="radio-option">
+        <input type="radio" name="q2" id="q2-unsure" value="I am not certain">
+        <label for="q2-unsure">I'm not certain</label>
+      </div>
+    </div>
+
+    <textarea class="textarea-field" id="q2-text" placeholder="Explain your reasoning in 3–5 sentences. Which pieces of evidence are most persuasive? Which raise doubts? What would you need to be more certain?" oninput="updateCount('q2-text','q2-count')"></textarea>
+    <div class="char-count" id="q2-count">0 characters</div>
+
+    <div class="error-msg" id="err-2">Please select an option and write your explanation before continuing.</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitQ2()">Continue to Step 3 →</button>
+    </div>
+
+    <div class="reflection-panel" id="reflection-2">
+      <div class="reflection-panel-title">⚖ Key Considerations — Standard of Proof</div>
+      <ul>
+        <li><strong>Exhibit B is the prosecution's most vulnerable evidence.</strong> Research by psychologist Elizabeth Loftus and others shows that eyewitness memory is reconstructive, not reproductive. Identifications made weeks after a stressful event — especially when the witness focused on a weapon — have significantly higher error rates. "Pretty sure" is not the same as certain.</li>
+        <li><strong>The circumstantial evidence is suggestive but not conclusive.</strong> Cell phone proximity, unexplained cash, and no alibi are all consistent with guilt — but they are also consistent with innocent explanations. Circumstantial evidence can support a conviction, but each piece must be evaluated for its inferential strength.</li>
+        <li><strong>Exhibit D (the neighbor's statement) is hearsay — but may be admissible.</strong> An admission by a party to the case is a recognized exception to the hearsay rule in most jurisdictions. If admitted, this is potentially the prosecution's strongest evidence.</li>
+        <li><strong>Reasonable doubt protects the innocent by requiring a high threshold.</strong> It does not mean you must be certain beyond all doubt. Courts instruct that if you can articulate a reason — grounded in the evidence, not speculation — why guilt is not firmly established, that is a reasonable doubt.</li>
+      </ul>
+    </div>
+  </div><!-- /section-2 -->
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STEP 3: LEGAL vs. FACTUAL GUILT -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="deliberation-section section-hidden" id="section-3">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Step Three</span>
+        <h2 class="section-title">Factual Guilt vs. Legal Guilt</h2>
+      </div>
+    </div>
+
+    <div class="section-prompt">
+      Two concepts from this week's readings are essential to how courts work:
+      <br><br>
+      <strong>Factual guilt</strong> — Did the person actually commit the crime? This is a question of what really happened in the world.
+      <br><br>
+      <strong>Legal guilt</strong> — Can the prosecution <em>prove</em> guilt beyond a reasonable doubt using admissible evidence and proper procedure? This is a question of what the evidence allows the court to conclude.
+      <br><br>
+      These two things are not always the same. It is possible to be factually guilty but legally not guilty (the evidence is insufficient), or — as the National Registry of Exonerations documents — factually innocent but legally convicted (the evidence was wrong or fabricated).
+      <br><br>
+      Using <em>State v. Reyes</em> as your example, write 3–4 sentences explaining the difference between factual guilt and legal guilt. What does the gap between these two concepts mean for how we think about a "not guilty" verdict?
+    </div>
+
+    <textarea class="textarea-field" id="q3-text" placeholder="Use the Reyes case to explain the distinction. What does legal guilt require that factual guilt does not? What does a 'not guilty' verdict actually tell us?" oninput="updateCount('q3-text','q3-count')"></textarea>
+    <div class="char-count" id="q3-count">0 characters</div>
+
+    <div class="error-msg" id="err-3">Please write your response before continuing.</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitQ3()">Continue to Step 4 →</button>
+    </div>
+
+    <div class="reflection-panel" id="reflection-3">
+      <div class="reflection-panel-title">⚖ Key Considerations — Factual vs. Legal Guilt</div>
+      <ul>
+        <li><strong>"Not guilty" is not the same as "innocent."</strong> A not guilty verdict means the prosecution did not meet its burden of proof — it is a legal conclusion about evidence, not a factual declaration about what happened. The defendant walks free because the system could not prove guilt to the required standard.</li>
+        <li><strong>This distinction is intentional and protective.</strong> The adversarial system — with its strict rules of evidence, right to counsel, and reasonable doubt standard — is designed to protect the factually innocent even if that means some factually guilty people go free. This reflects a foundational value judgment: it is worse to wrongly convict an innocent person than to acquit a guilty one.</li>
+        <li><strong>The National Registry of Exonerations documents the opposite problem.</strong> When the system produces a guilty verdict for someone who is factually innocent, the gap runs the other direction — and the consequences can be devastating and irreversible.</li>
+        <li><strong>This gap is also a disciplinary one (SLO 5).</strong> Criminal justice as a field focuses on what the system can prove and do. Criminology asks why crimes occur. Legal studies analyzes rules and procedures. A sociologist might ask entirely different questions about guilt and responsibility. The concept of "legal guilt" is specific to the legal field — it would be a foreign concept to how most other disciplines assess responsibility.</li>
+      </ul>
+    </div>
+  </div><!-- /section-3 -->
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STEP 4: ETHICS OF UNCERTAINTY -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="deliberation-section section-hidden" id="section-4">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Step Four</span>
+        <h2 class="section-title">The Ethics of an Uncertain Verdict</h2>
+      </div>
+    </div>
+
+    <div class="section-prompt">
+      This week's readings introduce <strong>just deserts theory</strong>, which holds that punishment is morally justified only when the person punished is actually guilty of the offense — and that the punishment must be proportional to the harm caused. Just deserts grounds the adversarial trial: guilt must be proven before punishment is applied.
+      <br><br>
+      Consider this: Suppose you vote to convict Marcus Reyes, and five years later, DNA evidence exonerates him. He was factually innocent. He spent five years in prison.
+      <br><br>
+      Respond to the following in 3–4 sentences: <strong>What does a wrongful conviction mean for just deserts theory? And what does this tell us about the ethical weight of a juror's decision?</strong> There is no single correct answer — this question asks for your reasoning.
+    </div>
+
+    <textarea class="textarea-field" id="q4-text" placeholder="Consider what 'just deserts' requires and what happens when the system gets it wrong. What responsibility does a juror carry for that outcome?" oninput="updateCount('q4-text','q4-count')"></textarea>
+    <div class="char-count" id="q4-count">0 characters</div>
+
+    <div class="error-msg" id="err-4">Please write your response before continuing.</div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitQ4()">Continue to Verdict →</button>
+    </div>
+
+    <div class="reflection-panel" id="reflection-4">
+      <div class="reflection-panel-title">⚖ Key Considerations — Ethics and Just Deserts</div>
+      <ul>
+        <li><strong>Just deserts requires that the person punished actually committed the offense.</strong> A wrongful conviction does not achieve retribution — it imposes suffering on someone who does not deserve it. The theory's moral foundation collapses when the factual premise is wrong.</li>
+        <li><strong>Deterrence also fails.</strong> If an innocent person is convicted, the actual offender remains free. The crime is not deterred — and a new injustice has been created. Both major philosophical justifications for punishment break down simultaneously.</li>
+        <li><strong>This is why the beyond a reasonable doubt standard exists.</strong> The system accepts the risk of acquitting the guilty rather than the risk of convicting the innocent. That value judgment is itself an ethical choice — one that jurors participate in every time they deliberate.</li>
+        <li><strong>Jurors bear real moral weight.</strong> Jury service is one of the most direct ways ordinary citizens exercise formal legal authority over other people's lives. Criminal justice professionals — prosecutors, defense attorneys, judges — live inside this ethical tension every day. Understanding it is foundational to understanding the field.</li>
+      </ul>
+    </div>
+  </div><!-- /section-4 -->
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- STEP 5: VERDICT -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="deliberation-section section-hidden" id="section-5">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title-wrap">
+        <span class="section-eyebrow">Step Five</span>
+        <h2 class="section-title">Your Verdict</h2>
+      </div>
+    </div>
+
+    <div class="verdict-form">
+      <div class="verdict-form-header">
+        <p>Superior Court — Criminal Division · Case No. 25-CR-04471</p>
+        <h3>Verdict Form — State v. Marcus Reyes</h3>
+      </div>
+      <div class="verdict-form-body">
+        <p>We, the jury, find the defendant, Marcus Reyes, on the charge of Aggravated Robbery in the First Degree:</p>
+        <div class="verdict-buttons">
+          <button class="verdict-btn verdict-btn-guilty" id="btn-guilty" onclick="selectVerdict('GUILTY')">GUILTY</button>
+          <button class="verdict-btn verdict-btn-notguilty" id="btn-notguilty" onclick="selectVerdict('NOT GUILTY')">NOT GUILTY</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-msg" id="err-5">Please enter your verdict before generating your summary.</div>
+    <div class="btn-row">
+      <button class="btn btn-teal" id="btn-generate" onclick="generateSummary()">Generate My Juror's Record →</button>
+    </div>
+  </div><!-- /section-5 -->
+
+  <!-- COMPLETION BANNER -->
+  <div class="completion-banner" id="completion-banner">
+    <h3>Deliberation Complete</h3>
+    <p>Your juror's record has been generated. Copy the text below and paste it into the Canvas submission box to complete this activity.</p>
+  </div>
+
+  <!-- SUMMARY PANEL -->
+  <div class="summary-panel" id="summary-panel">
+    <div class="summary-panel-header">
+      <h3>Your Juror's Record</h3>
+      <span class="summary-stamp" id="summary-stamp">DELIBERATION COMPLETE</span>
+    </div>
+    <div class="summary-instructions">
+      <strong>Next step:</strong> Copy all the text below and paste it into the Canvas submission box for this week's engagement activity. Your work is graded on completion and genuine engagement — there are no strictly "correct" answers to the analysis questions.
+    </div>
+    <div class="summary-output">
+      <textarea class="summary-textarea" id="summary-text" readonly></textarea>
+    </div>
+    <div class="summary-copy-row">
+      <span class="copy-confirm" id="copy-confirm">✓ Copied to clipboard!</span>
+      <button class="btn btn-copy" onclick="copySummary()">Copy to Clipboard</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Assign random juror number on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const n = Math.floor(Math.random() * 12) + 1;
+    document.getElementById('juror-number').textContent = '#' + String(n).padStart(2, '0');
+  });
+
+  // State tracking
+  const state = {
+    verdict: null,
+    q2radio: null,
+    q2text: '',
+    q3text: '',
+    q4text: '',
+    evidenceSubmitted: false,
+    scores: {}
+  };
+
+  // ── CHARACTER COUNTER ──
+  function updateCount(textareaId, countId) {
+    const ta = document.getElementById(textareaId);
+    const ct = document.getElementById(countId);
+    const len = ta.value.length;
+    ct.textContent = len + ' character' + (len === 1 ? '' : 's');
+  }
+
+  // ── PROGRESS ──
+  function setStep(n) {
+    for (let i = 1; i <= 5; i++) {
+      const dot = document.getElementById('dot-' + i);
+      const label = document.getElementById('label-' + i);
+      if (i < n) {
+        dot.className = 'progress-dot done';
+        dot.textContent = '✓';
+        label.className = 'progress-label done';
+      } else if (i === n) {
+        dot.className = 'progress-dot active';
+        dot.textContent = i;
+        label.className = 'progress-label active';
+      } else {
+        dot.className = 'progress-dot';
+        dot.textContent = i;
+        label.className = 'progress-label';
+      }
+    }
+  }
+
+  function revealSection(id) {
+    const el = document.getElementById(id);
+    el.classList.remove('section-hidden');
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  // ── EVIDENCE CLASSIFICATION ──
+  const evidenceAnswers = {
+    a: {
+      correct: 'circumstantial',
+      correctLabel: 'Circumstantial Evidence',
+      feedback: '<strong>This is nuanced:</strong> The footage is direct evidence that a robbery occurred, but only circumstantial evidence of who committed it — the face is not visible. Evidence can be direct for one element and circumstantial for another. Many students initially select "Direct Evidence," which reflects the footage itself; the key issue is what it proves about the defendant specifically.',
+      type: 'partial'
+    },
+    b: {
+      correct: 'direct',
+      correctLabel: 'Direct Evidence',
+      feedback: '<strong>Technically: Direct Evidence</strong> — an eyewitness identifying the defendant is the classic form of direct evidence. No inference is required; the witness claims to have seen Reyes commit the crime. <em>But this is exactly what makes it dangerous.</em> Elizabeth Loftus\'s research shows that eyewitness testimony is the leading cause of wrongful convictions. This identification was made three weeks later by a frightened, fatigued witness focused on the gun. Being technically "direct" does not mean being reliable.',
+      type: 'correct'
+    },
+    c: {
+      correct: 'circumstantial',
+      correctLabel: 'Circumstantial Evidence',
+      feedback: '<strong>Correct — Circumstantial Evidence.</strong> The cell data places Reyes\'s phone in the general area, but many people\'s phones connect to that tower simultaneously. From this fact alone, a juror must infer that Reyes was present — and that inference is one step removed from certainty. Cell phone data is a common form of modern circumstantial evidence.',
+      type: 'correct'
+    },
+    d: {
+      correct: 'hearsay',
+      correctLabel: 'Hearsay',
+      feedback: '<strong>Correct — Hearsay</strong> (with an important exception). Fowler would be repeating in court something Reyes said outside of court, offered to prove the truth of what Reyes said. That is the definition of hearsay. <em>However:</em> under the Federal Rules of Evidence (Rule 801(d)(2)), admissions by a party-opponent are excluded from the hearsay rule. Most courts would admit this statement. If admitted, it is potentially the prosecution\'s strongest evidence.',
+      type: 'correct'
+    },
+    e: {
+      correct: 'circumstantial',
+      correctLabel: 'Circumstantial Evidence',
+      feedback: '<strong>Correct — Circumstantial Evidence.</strong> The presence of cash is suggestive but not conclusive. The bills have no identifying markings tying them to the robbery. The amount is close but not identical to what was stolen. Reyes offers an explanation (yard work). To conclude guilt from this fact, a juror must infer a chain of events — exactly what circumstantial evidence requires.',
+      type: 'correct'
+    }
+  };
+
+  function submitEvidence() {
+    const selects = ['a','b','c','d','e'];
+    const allSelected = selects.every(id => document.getElementById('select-' + id).value !== '');
+    if (!allSelected) {
+      document.getElementById('err-1').classList.add('visible');
+      return;
+    }
+    document.getElementById('err-1').classList.remove('visible');
+
+    selects.forEach(id => {
+      const select = document.getElementById('select-' + id);
+      const answer = evidenceAnswers[id];
+      const card = document.getElementById('card-' + id);
+      const feedback = document.getElementById('feedback-' + id);
+      const icon = document.getElementById('icon-' + id);
+
+      select.disabled = true;
+
+      if (select.value === answer.correct) {
+        card.classList.add('correct');
+        icon.textContent = '✓';
+        feedback.className = 'exhibit-feedback correct-fb';
+        feedback.innerHTML = answer.feedback;
+        state.scores[id] = true;
+      } else if (id === 'a' && select.value === 'direct') {
+        // Partial credit for A — direct is defensible
+        card.classList.add('correct');
+        icon.textContent = '✓';
+        feedback.className = 'exhibit-feedback partial-fb';
+        feedback.innerHTML = answer.feedback;
+        state.scores[id] = 'partial';
+      } else {
+        card.classList.add('wrong');
+        icon.textContent = '✗';
+        feedback.className = 'exhibit-feedback wrong-fb';
+        feedback.innerHTML = '<strong>Not quite — ' + answer.correctLabel + '.</strong><br>' + answer.feedback;
+        state.scores[id] = false;
+      }
+    });
+
+    state.evidenceSubmitted = true;
+    document.getElementById('btn-submit-1').disabled = true;
+    document.getElementById('btn-submit-1').textContent = 'Classifications Submitted';
+
+    setStep(2);
+    revealSection('section-2');
+  }
+
+  // ── Q2 ──
+  function submitQ2() {
+    const radios = document.querySelectorAll('input[name="q2"]');
+    const selected = Array.from(radios).find(r => r.checked);
+    const text = document.getElementById('q2-text').value.trim();
+    if (!selected || text.length < 20) {
+      document.getElementById('err-2').classList.add('visible');
+      return;
+    }
+    document.getElementById('err-2').classList.remove('visible');
+    state.q2radio = selected.value;
+    state.q2text = text;
+    document.getElementById('reflection-2').classList.add('visible');
+    setStep(3);
+    revealSection('section-3');
+  }
+
+  // ── Q3 ──
+  function submitQ3() {
+    const text = document.getElementById('q3-text').value.trim();
+    if (text.length < 20) {
+      document.getElementById('err-3').classList.add('visible');
+      return;
+    }
+    document.getElementById('err-3').classList.remove('visible');
+    state.q3text = text;
+    document.getElementById('reflection-3').classList.add('visible');
+    setStep(4);
+    revealSection('section-4');
+  }
+
+  // ── Q4 ──
+  function submitQ4() {
+    const text = document.getElementById('q4-text').value.trim();
+    if (text.length < 20) {
+      document.getElementById('err-4').classList.add('visible');
+      return;
+    }
+    document.getElementById('err-4').classList.remove('visible');
+    state.q4text = text;
+    document.getElementById('reflection-4').classList.add('visible');
+    setStep(5);
+    revealSection('section-5');
+  }
+
+  // ── VERDICT ──
+  function selectVerdict(v) {
+    state.verdict = v;
+    document.getElementById('btn-guilty').classList.toggle('selected', v === 'GUILTY');
+    document.getElementById('btn-notguilty').classList.toggle('selected', v === 'NOT GUILTY');
+    document.getElementById('err-5').classList.remove('visible');
+  }
+
+  // ── GENERATE SUMMARY ──
+  function generateSummary() {
+    if (!state.verdict) {
+      document.getElementById('err-5').classList.add('visible');
+      return;
+    }
+
+    const jurorNum = document.getElementById('juror-number').textContent;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    // Evidence score summary
+    const labels = { a: 'Exhibit A (Surveillance)', b: 'Exhibit B (Eyewitness ID)', c: 'Exhibit C (Cell Data)', d: 'Exhibit D (Neighbor Statement)', e: 'Exhibit E (Cash)' };
+    const selects = ['a','b','c','d','e'];
+    let evidenceLines = selects.map(id => {
+      const val = document.getElementById('select-' + id).value;
+      const labelMap = { direct: 'Direct Evidence', circumstantial: 'Circumstantial Evidence', hearsay: 'Hearsay' };
+      return '  ' + labels[id] + ': ' + (labelMap[val] || val);
+    }).join('\n');
+
+    const summary = `CRJU 1000 — WEEK 5 ENGAGEMENT ACTIVITY
+You Are the Jury: State v. Reyes
+Juror ${jurorNum} · Completed ${dateStr}
+${'─'.repeat(52)}
+
+CASE: State v. Marcus Reyes
+Charge: Aggravated Robbery in the First Degree
+Case No. 25-CR-04471
+
+═══════════════════════════════════════════════════════
+STEP 1 — EVIDENCE CLASSIFICATIONS
+═══════════════════════════════════════════════════════
+${evidenceLines}
+
+═══════════════════════════════════════════════════════
+STEP 2 — STANDARD OF PROOF
+═══════════════════════════════════════════════════════
+Finding: ${state.q2radio}
+
+Analysis:
+${state.q2text}
+
+═══════════════════════════════════════════════════════
+STEP 3 — FACTUAL GUILT vs. LEGAL GUILT
+═══════════════════════════════════════════════════════
+${state.q3text}
+
+═══════════════════════════════════════════════════════
+STEP 4 — ETHICS OF UNCERTAINTY
+═══════════════════════════════════════════════════════
+${state.q4text}
+
+═══════════════════════════════════════════════════════
+STEP 5 — VERDICT
+═══════════════════════════════════════════════════════
+We, the jury, find the defendant Marcus Reyes:
+>> ${state.verdict} <<
+
+${'─'.repeat(52)}
+CRJU 1000 · University of Colorado Denver
+School of Public Affairs
+`;
+
+    document.getElementById('summary-text').value = summary;
+    document.getElementById('summary-panel').classList.add('visible');
+    document.getElementById('completion-banner').classList.add('visible');
+    document.getElementById('juror-status').textContent = 'Complete';
+
+    // All dots done
+    for (let i = 1; i <= 5; i++) {
+      const dot = document.getElementById('dot-' + i);
+      dot.className = 'progress-dot done';
+      dot.textContent = '✓';
+      document.getElementById('label-' + i).className = 'progress-label done';
+    }
+
+    setTimeout(() => {
+      document.getElementById('completion-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+
+  // ── COPY ──
+  function copySummary() {
+    const ta = document.getElementById('summary-text');
+    ta.select();
+    ta.setSelectionRange(0, 99999);
+    try {
+      navigator.clipboard.writeText(ta.value).then(() => {
+        showCopied();
+      }).catch(() => {
+        document.execCommand('copy');
+        showCopied();
+      });
+    } catch(e) {
+      document.execCommand('copy');
+      showCopied();
+    }
+  }
+  function showCopied() {
+    const conf = document.getElementById('copy-confirm');
+    conf.classList.add('visible');
+    setTimeout(() => conf.classList.remove('visible'), 3000);
+  }
+</script>
+</body>
+</html>
